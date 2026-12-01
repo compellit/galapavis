@@ -35,6 +35,37 @@ The data are under the CC BY 4.0 license.
 
 The pages and controls for the Spanish corpus are shown disabled.
 
+## Code layout
+
+The interface is in Galician; English is available with the globe icon
+(`?lang=en`). Page and module names are Galician or English.
+
+- `streamlit_ern.py`: entry point (navigation, sidebar, loading of the
+  Galician corpus).
+- `views/`: one module per page:
+  - meter: `metros.py` (metrical syllables), `metros_evolucion.py` (over
+    time), `metros_autoria.py` (by author), `acentos.py` (stress patterns);
+  - enjambment: `encabalgamento_evolucion.py`, `encabalgamento_autoria.py`;
+  - stanzas: `estrofas.py`, `estrofas_evolucion.py`, `estrofas_autoria.py`;
+  - rhyme: `rimas.py` (rhyme search), `rimas_autoria.py` (by author);
+  - help and options: `axuda_creditos.py`, `opcions.py`, `transcricion.py`,
+    `privacidade.py`.
+- Data loading: `corpus_io.py`, `rhyme_data.py`, `stanza_data.py`,
+  `spanish_meters.py`.
+- Analyses used by the pages: `accent_series.py`, `stress_patterns.py`,
+  `rhyme_search.py`, `rhyme_phonetics.py`, `rhyme_query_display.py`,
+  `stanza_evolution.py`, `stanza_display.py`, `period_charts.py`.
+- Global options (sidebar, "Opcións"): `app_options.py`, `date_options.py`,
+  `language_options.py`, `cancionero_option.py`.
+- Interface helpers: `i18n.py` and `locale/` (translations), `url_state.py`,
+  `section_tabs.py`, `table_pages.py`, `ui_values.py`, `author_names.py`.
+- Server-side limits: `capacity.py` (concurrent calculations),
+  `tilg_access.py` (text quota for a corpus with some access restrictions,
+  not included here).
+- `spanish_availability.py`: disables the Spanish-corpus controls when its
+  data are missing, as in this repository.
+- `vendor/silaba_gl`: Galician phonetic transcriber used by the rhyme search.
+
 ## Credits
 
 The rhyme search transcribes Galician with Silaba (`vendor/silaba_gl`), by
