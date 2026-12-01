@@ -11,7 +11,7 @@ the app can be installed and run as is. For other data used in the app, contact 
 
 ## Run the app
 
-With Python 3.13:
+With Python 3.12 or 3.13:
 
 ```bash
 python -m venv .venv
