@@ -39,6 +39,11 @@ st.html(
 )
 
 st.header(tr("Axuda e créditos"))
+if not has_tilg_works():
+    # At the top of the page, as the public release has a small part of the corpus.
+    st.markdown(tr(
+        "Esta versión pública do código inclúe só os textos en galego con licenza aberta (seis obras), unha pequena parte do corpus da versión en liña."
+    ))
 
 st.subheader(tr("Axuda"))
 # One text per paragraph, so that a change in one keeps the others' translations.
@@ -59,10 +64,6 @@ HELP_PARAGRAPHS = [
         "O título **GALAPAGOS*vis*** da barra lateral permite volver ao inicio e reiniciar a navegación."
     ),
 ]
-if not has_tilg_works():
-    HELP_PARAGRAPHS.append(tr(
-        "Esta versión pública do código inclúe só os textos en galego con licenza aberta (seis obras), unha pequena parte do corpus da versión en liña."
-    ))
 st.markdown("\n\n".join(HELP_PARAGRAPHS))
 
 st.subheader(tr("Créditos"))
