@@ -1,5 +1,7 @@
 # GALAPAGOSvis
 
+Galician Automatic Poetry Analysis - visual · 🐢👁️
+
 Source code of GALAPAGOSvis, a web app to explore the metrical, rhyme,
 stanza and enjambment annotations of a corpus of 19th-century Galician
 poetry, developed in the COMPEL project.
