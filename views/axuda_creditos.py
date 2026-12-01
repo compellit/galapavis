@@ -4,6 +4,7 @@ import streamlit as st
 
 from corpus_io import REDACTED_GALICIAN_DATA_BASENAME, galician_corpus_path
 from i18n import tr
+from spanish_meters import SPANISH_DATA
 from tilg_access import has_tilg_works
 
 
@@ -58,6 +59,10 @@ HELP_PARAGRAPHS = [
         "O título **GALAPAGOS*vis*** da barra lateral permite volver ao inicio e reiniciar a navegación."
     ),
 ]
+if not has_tilg_works():
+    HELP_PARAGRAPHS.append(tr(
+        "Esta versión pública do código inclúe só os textos en galego con licenza aberta (seis obras), unha pequena parte do corpus da versión en liña."
+    ))
 st.markdown("\n\n".join(HELP_PARAGRAPHS))
 
 st.subheader(tr("Créditos"))
@@ -80,13 +85,20 @@ sources = tr("A procedencia dos **textos en galego** é a seguinte:")
 tilg_texts = tr(
     "Textos do *Tesouro Informatizado da Lingua Galega* ([TILG](https://ilg.usc.es/TILG/)) aos que tivemos acceso no marco dun acordo co equipo responsable do *Tesouro*, e para os que a redistribución non está permitida. {tilg_display}"
 ).format(tilg_display=TILG_DISPLAY)
+if not has_tilg_works():
+    tilg_texts = tr("[Non incluídos nesta versión pública do código.]") + " " + tilg_texts
 public_texts = tr(
     "Textos con licenza que permite a redistribución, de fontes como [Galiciana](https://biblioteca.galiciana.gal/clasicos_epub/es/consulta/indice_campo.do?campo=idtitulo) ou [Wikisource](https://gl.wikisource.org/wiki/Portada), que transformamos en TEI no proxecto. Estes textos amósanse na súa totalidade."
 )
 reference = tr("Referencia: {reference} [Consultado: {date}]")
-spanish_texts = tr(
-    "Os **textos en castelán** corresponden á escolla de textos efectuada no repositorio [https://github.com/linhd-postdata/poesi.as/](https://github.com/linhd-postdata/poesi.as/), coas nosas melloras dos metadatos e despois de implementarmos unha deduplicación do contido."
-)
+if SPANISH_DATA.is_file():
+    spanish_texts = tr(
+        "Os **textos en castelán** corresponden á escolla de textos efectuada no repositorio [https://github.com/linhd-postdata/poesi.as/](https://github.com/linhd-postdata/poesi.as/), coas nosas melloras dos metadatos e despois de implementarmos unha deduplicación do contido."
+    )
+else:
+    spanish_texts = tr(
+        "Os **textos en castelán** (non incluídos nesta versión pública do código) corresponden á escolla de textos efectuada no repositorio [https://github.com/linhd-postdata/poesi.as/](https://github.com/linhd-postdata/poesi.as/), coas nosas melloras dos metadatos e despois de implementarmos unha deduplicación do contido."
+    )
 thanks = tr(
     "Agradecemos a Elisa Fernández Rei (Instituto da Lingua Galega, ILG) o acceso aos textos completos de fontes electrónicas do s. XIX do *Tesouro informatizado da lingua galega* antes citado."
 )
