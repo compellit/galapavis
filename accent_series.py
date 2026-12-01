@@ -545,7 +545,8 @@ def show_accent_series() -> None:
         "Padróns acentuais de versos consecutivos dentro do mesmo poema. O filtro "
         "de sílabas aplícase ao primeiro verso; o seguinte pode ter outro metro. "
         "As transicións poden cruzar límites de estrofa. Inclúense os poemas "
-        "datados entre 1800 e 1899 e os non datados de autoría do século XIX."
+        "datados entre 1800 e 1899 e, en castelán, tamén os non datados de "
+        "autoría do século XIX."
     ))
     st.html(
         '<p style="color:#1c83e1;font-size:0.875rem;margin:0.15rem 0 0.75rem;">'
