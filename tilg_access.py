@@ -97,6 +97,14 @@ def tilg_verses(
     return frozenset(texts[texts.ne(RESTRICTED) & ~texts.isin(public)])
 
 
+def has_tilg_works(path: Path = WORKS_PATH) -> bool:
+    """Whether this copy of the app has TILG works: the public release of the
+    code has an empty list (header only), as it has no TILG text."""
+    if not path.is_file():
+        return False
+    return len(path.read_text(encoding="utf-8").splitlines()) > 1
+
+
 def open_work_labels(path: Path = OPEN_WORKS_PATH) -> dict[str, str]:
     """Return text code -> label of the TILG works exempt from the quota."""
     if not path.is_file():

@@ -4,6 +4,7 @@ import streamlit as st
 
 from corpus_io import REDACTED_GALICIAN_DATA_BASENAME, galician_corpus_path
 from i18n import tr
+from tilg_access import has_tilg_works
 
 
 APP_ROOT = Path(__file__).resolve().parent.parent
@@ -89,9 +90,13 @@ spanish_texts = tr(
 thanks = tr(
     "Agradecemos a Elisa Fernández Rei (Instituto da Lingua Galega, ILG) o acceso aos textos completos de fontes electrónicas do s. XIX do *Tesouro informatizado da lingua galega* antes citado."
 )
-hosting = tr(
-    "A interface foi desenvolvida con [Streamlit](https://streamlit.io/). Aloxado en {hosting}"
-).format(hosting=HOSTING)
+if has_tilg_works():
+    hosting = tr(
+        "A interface foi desenvolvida con [Streamlit](https://streamlit.io/). Aloxado en {hosting}"
+    ).format(hosting=HOSTING)
+else:
+    # The public release of the code runs wherever it is installed.
+    hosting = tr("A interface foi desenvolvida con [Streamlit](https://streamlit.io/).")
 st.markdown(
     f"""
 {funding}
