@@ -37,8 +37,8 @@ The pages and controls for the Spanish corpus are shown disabled.
 
 ## Code layout
 
-The interface is in Galician; English is available with the globe icon
-(`?lang=en`). Page and module names are Galician or English.
+The interface is in Galician; English is available from the language menu
+(the translate icon, or `?lang=en` in the URL). Page and module names are Galician or English.
 
 - `streamlit_ern.py`: entry point (navigation, sidebar, loading of the
   Galician corpus).
